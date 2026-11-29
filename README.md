@@ -2,6 +2,11 @@
 
 A repository containing my preferred default setup when making a new web project.
 
+## Contents
+- [How to Use](#how-to-use)
+- [How to Deploy](#how-to-deploy)
+- [Credits](#credits)
+
 ## How to Use
 
 1. Create a new remote repository using this template.
@@ -90,6 +95,16 @@ Simply by adding this [rule](webpack.common.js#L28-L31).
 ```
 
 With this rule, every `.svg` file imported in a JavaScript file, will return the source code of the SVG file itself in a string. You can convert this string into an actual DOM element using the [createDOM() function](src/createDOM.js).
+
+## How to Deploy
+1. Manually create a branch called gh-pages via `git branch gh-pages`. You only need to do this the first time you deploy. The rest of the steps should be done every time you deploy or redeploy your project.
+2. Run `npm run deploy` to do the following script:
+ ```json
+"scripts:" {
+   "deploy": "git checkout gh-pages && git merge main --no-edit && npm run build && git add dist -f && git commit -m \"Deployment commit\" && git subtree push --prefix dist origin gh-pages && git checkout main"
+}
+```
+3. Switch the source branch of Github Pages (in settings) to `gh-pages`.
 
 ## Credits
 
