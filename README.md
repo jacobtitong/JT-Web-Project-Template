@@ -3,6 +3,7 @@
 A repository containing my preferred default setup when making a new web project.
 
 ## Contents
+
 - [How to Use](#how-to-use)
 - [How to Deploy](#how-to-deploy)
 - [Credits](#credits)
@@ -96,14 +97,34 @@ Simply by adding this [rule](webpack.common.js#L28-L31).
 
 With this rule, every `.svg` file imported in a JavaScript file, will return the source code of the SVG file itself in a string. You can convert this string into an actual DOM element using the [createDOM() function](src/createDOM.js).
 
+#### How to Use ESLint?
+
+Once you have the necessary packages installed for ESLint, run `npx eslint project-dir/ file-name.extension ` to detect any linting warning or errors from a **JavaScript or CSS file**.
+
+#### How to Use Prettier?
+
+Once you have the necessary packages installed for Prettier, run...
+
+- `npx prettier file-name.extension --check` - to check files unformatted with the prettier rules.
+- `npx prettier file-name.extension --write` - to format files, following prettier rules.
+
+#### How to Know If There Are Conflicting Rules with Prettier?
+
+Run the following command to know conflicting rules.
+`npx eslint-config-prettier path/to/main.js`
+(Change path/to/main.js to a file that exists in your project.)
+
 ## How to Deploy
+
 1. Manually create a branch called gh-pages via `git branch gh-pages`. You only need to do this the first time you deploy. The rest of the steps should be done every time you deploy or redeploy your project.
 2. Run `npm run deploy` to do the following script:
- ```json
+
+```json
 "scripts:" {
-   "deploy": "git checkout gh-pages && git merge main --no-edit && npm run build && git add dist -f && git commit -m \"Deployment commit\" && git subtree push --prefix dist origin gh-pages && git checkout main"
+  "deploy": "git checkout gh-pages && git merge main --no-edit && npm run build && git add dist -f && git commit -m \"Deployment commit\" && git subtree push --prefix dist origin gh-pages && git checkout main"
 }
 ```
+
 3. Switch the source branch of Github Pages (in settings) to `gh-pages`.
 
 ## Credits
@@ -113,3 +134,4 @@ With this rule, every `.svg` file imported in a JavaScript file, will return the
 3. [package.json](package.json) uses the default setup for initializing `npm`. Its [scripts](package.json#L6-L10) and [devDependencies](package.json#L15-L23) are compiled based on [The Odin Project](https://www.theodinproject.com/)'s recommendations for setting up webpack through these lessons: (1) [Webpack](https://www.theodinproject.com/lessons/javascript-webpack), and (2) [Revisiting Webpack](https://www.theodinproject.com/lessons/node-path-javascript-revisiting-webpack).
 4. [webpack.common.js](webpack.common.js), [webpack.dev.js](webpack.dev.js), and [webpack.prod.js](webpack.prod.js) are files that are configured based around [Webpack's "Production" guide](https://webpack.js.org/guides/production/).
 5. [createDOM.js](src/createDOM.js) is based around [Kyle Shevlin's DOM Element Factory](https://kyleshevlin.com/how-to-write-your-own-javascript-dom-element-factory/), while [turnToDOM.js](src/turnToDOM.js) is gotten from this [StackOverFlow answer](https://stackoverflow.com/a/3104237) on how to convert HTML string into DOM elements.
+6. The minimum requirements for ESLint required the [eslint, @eslint/js, and globals dependencies](package.json#L15-#L29), including the [eslint.config.js](eslint.config.js) file, which came from the [Getting Started (ESLint)](https://eslint.org/docs/latest/use/getting-started) documentation. The [prettier](package.json#L23) package came from its [installation page](https://prettier.io/docs/install.html#set-up-your-editor) and setting up [.prettierignore](.prettierignore) & [.prettierrc](.prettierrc). To combine ESLint with Prettier, this Github repository on installing [eslint-config-prettier](https://github.com/prettier/eslint-config-prettier#cli-helper-tool) was followed. Lastly, [CSS ESLint](package.json#L16) was integrated from their [2025 announcement](https://eslint.org/blog/2025/02/eslint-css-support/).
