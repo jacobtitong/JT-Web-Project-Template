@@ -5,6 +5,8 @@ A repository containing my preferred default setup when making a new web project
 ## Contents
 
 - [How to Use](#how-to-use)
+  - [Configuring](#configuring)
+  - [FAQs](#faqs)
 - [How to Deploy](#how-to-deploy)
 - [Credits](#credits)
 
@@ -103,15 +105,22 @@ Once you have the necessary packages installed for ESLint, run `npx eslint proje
 
 #### How to Use Prettier?
 
-Once you have the necessary packages installed for Prettier, run...
+Once you have the necessary packages installed for Prettier, rund the following commands...
+1. To check files unformatted with the prettier rules:
+```console
+npx prettier file-name.extension --check
+```
+2. To format files, following prettier rules:
+```console
+npx prettier file-name.extension --write
+```
 
-- `npx prettier file-name.extension --check` - to check files unformatted with the prettier rules.
-- `npx prettier file-name.extension --write` - to format files, following prettier rules.
-
-#### How to Know If There Are Conflicting Rules with Prettier?
+#### How to Know If There Are Conflicting Rules Between ESLint and Prettier?
 
 Run the following command to know conflicting rules.
-`npx eslint-config-prettier path/to/main.js`
+```console
+npx eslint-config-prettier path/to/main.js
+```
 (Change path/to/main.js to a file that exists in your project.)
 
 ## How to Deploy
