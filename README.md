@@ -49,6 +49,10 @@ If you do not need to load SVG files with [this method](#how-to-load-images), re
 2. [index.js](./src/index.js) - configure in [entry](webpack.common.js#L10) and [main in package.json](package.json#L5).
 3. `Final output (bundled JS file)` - configure in [file name output](webpack.common.js#L13).
 
+#### Naming the Project
+
+Make sure to rename the project itself by changing the names in [package.json](package.json) and [package-lock.json](package-lock.json).
+
 ### FAQs
 
 #### What does `css-loader` and `style-loader` do?
