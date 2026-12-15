@@ -15,9 +15,9 @@ A repository containing my preferred default setup when making a new web project
 1. Create a new remote repository using this template.
 2. Clone your newly-made repository into your local machine via `git clone`.
 3. [Configure the set-up](#configuring)
-4. Once ready, run `npm install` to install all the [dependencies](package.json#L15-L23).
-   > **Note:** There is no need to initialize npm since there is already a [package.json](package.json) file.
-5. Load the whole project using [pre-made scripts](package.json#L6-L10). `npm run build` to bundle the source code, or `npm run dev` to do the same thing but also updates live for every new change you make and hosts a live preview of the web project. After doing so, the distribution code will appear.
+4. Once ready, run `npm install` to install all the [dependencies](package.json).
+   > **Note:** There is no need to initialize npm since there is already a `package.json` file.
+5. Load the whole project using [pre-made scripts](package.json). `npm run build` to bundle the source code, or `npm run dev` to do the same thing but also updates live for every new change you make and hosts a live preview of the web project. After doing so, the distribution code will appear.
 
 ### Configuring
 
@@ -25,33 +25,33 @@ A repository containing my preferred default setup when making a new web project
 
 1. If you will not be using CSS files.
 
-- remove the [css-loader](package.json#L16) and [style-loader](package.json#L18) dependencies.
+- remove the [css-loader](package.json) and [style-loader](package.json) dependencies.
 - remove all the CSS files in the [source code](./src/).
-- remove the [rule](webpack.common.js#L24-L27).
+- remove the object with the loaders' [rule](webpack.common.js).
 
 2. If you will not be using HTML files.
 
-- remove the [dependency](package.json#L17).
-- remove the [plugin](webpack.common.js#L18-L20).
-- remove the [import](webpack.common.js#L2).
-- remove the [watch files](webpack.dev.js#L9).
+- remove the `html-webpack-plugin` dependency in [package.json](package.json).
+- remove `HtmlWebpackPlugin` under `plugins` in [webpack.common.js](webpack.common.js).
+- remove `import HtmlWebpackPlugin from "html-webpack-plugin"` in [webpack.common.js](webpack.common.js).
+- remove the `watchFiles: ["./src/template.html"]` under `devServer` in [webpack.dev.js](webpack.dev.js).
 - remove the HTML files in the [source code](./src/).
 
 #### Removing SVG Rule
 
-If you do not need to load SVG files with [this method](#how-to-load-images), remove this SVG [rule](webpack.common.js#L28-L31).
+If you do not need to load SVG files with [this method](#how-to-load-images), remove the object under `rules` with the `svg` test and `asset/source` type in [webpack.common.js](webpack.common.js).
 
 #### Renaming Important Files
 
 > **Note :** When renaming these files, you must configure some settings so that webpack does not break.
 
-1. [template.html](./src/template.html) - configure in [template](webpack.common.js#L19) and [watchFiles](webpack.dev.js#L9).
-2. [index.js](./src/index.js) - configure in [entry](webpack.common.js#L10) and [main in package.json](package.json#L5).
-3. `Final output (bundled JS file)` - configure in [file name output](webpack.common.js#L13).
+1. [template.html](./src/template.html) - configure the `template` in [webpack.common.js](webpack.common.js) and `watchFiles` in [webpack.dev.js](webpack.dev.js).
+2. [index.js](./src/index.js) - configure the `entry` in [webpack.common.js](webpack.common.js) and `main` in [package.json](package.json).
+3. `Final output (bundled JS file)` - configure the `filename` under `output` in [webpack.common.js](webpack.common.js).
 
 #### Naming the Project
 
-Make sure to rename the project itself by changing the names in [package.json](package.json) and [package-lock.json](package-lock.json).
+Make sure to rename the project itself by changing the `name` property in [package.json](package.json) and [package-lock.json](package-lock.json).
 
 ### FAQs
 
@@ -92,7 +92,7 @@ import "./styles.css";
 
 #### How to load SVGs?
 
-Simply by adding this [rule](webpack.common.js#L28-L31).
+Simply by adding the following rule in [webpack.common.js](webpack.common.js).
 
 ```js
 {
@@ -109,7 +109,7 @@ Once you have the necessary packages installed for ESLint, run `npx eslint proje
 
 #### How to Use Prettier?
 
-Once you have the necessary packages installed for Prettier, rund the following commands...
+Once you have the necessary packages installed for Prettier, run the following commands...
 
 1. To check files unformatted with the prettier rules:
 
@@ -148,10 +148,10 @@ npx eslint-config-prettier path/to/main.js
 
 ## Credits
 
-1. [reset.css](src/reset.css) is a direct copy of [Josh Comeau](https://www.joshwcomeau.com/about-josh/)'s [Modern CSS Reset](https://www.joshwcomeau.com/css/custom-css-reset/). Although I added a new addition to it [check line 27](src/reset.css#L27) by making the body element have a default style of the user's operating system which is based around [Geoff Graham](https://css-tricks.com/author/geoffgraham/)'s [System Font Stack](https://css-tricks.com/snippets/css/system-font-stack/).
+1. [reset.css](src/reset.css) is a direct copy of [Josh Comeau](https://www.joshwcomeau.com/about-josh/)'s [Modern CSS Reset](https://www.joshwcomeau.com/css/custom-css-reset/). Although I added a new addition to it with a `font-family` [check line 27](src/reset.css#L27) and putting it in the `body` element to have default font-styles of the user's operating system which is based around [Geoff Graham](https://css-tricks.com/author/geoffgraham/)'s [System Font Stack](https://css-tricks.com/snippets/css/system-font-stack/).
 2. [README-template.md](README-template.md) is based around [Frontend Mentor](https://www.frontendmentor.io/)'s challenge template for README.md files.
-3. [package.json](package.json) uses the default setup for initializing `npm`. Its [scripts](package.json#L6-L10) and [devDependencies](package.json#L15-L23) are compiled based on [The Odin Project](https://www.theodinproject.com/)'s recommendations for setting up webpack through these lessons: (1) [Webpack](https://www.theodinproject.com/lessons/javascript-webpack), and (2) [Revisiting Webpack](https://www.theodinproject.com/lessons/node-path-javascript-revisiting-webpack).
+3. [package.json](package.json) uses the default setup for initializing `npm`. Its [scripts](package.json) and [devDependencies](package.json) are compiled based on [The Odin Project](https://www.theodinproject.com/)'s recommendations for setting up webpack through these lessons: (1) [Webpack](https://www.theodinproject.com/lessons/javascript-webpack), and (2) [Revisiting Webpack](https://www.theodinproject.com/lessons/node-path-javascript-revisiting-webpack).
 4. [webpack.common.js](webpack.common.js), [webpack.dev.js](webpack.dev.js), and [webpack.prod.js](webpack.prod.js) are files that are configured based around [Webpack's "Production" guide](https://webpack.js.org/guides/production/).
 5. [createDOM.js](src/createDOM.js) is based around [Kyle Shevlin's DOM Element Factory](https://kyleshevlin.com/how-to-write-your-own-javascript-dom-element-factory/), while [turnToDOM.js](src/turnToDOM.js) is gotten from this [StackOverFlow answer](https://stackoverflow.com/a/3104237) on how to convert HTML string into DOM elements.
-6. The minimum requirements for ESLint required the [eslint, @eslint/js, and globals dependencies](package.json#L15-#L29), including the [eslint.config.js](eslint.config.js) file, which came from the [Getting Started (ESLint)](https://eslint.org/docs/latest/use/getting-started) documentation. The [prettier](package.json#L23) package came from its [installation page](https://prettier.io/docs/install.html#set-up-your-editor) and setting up [.prettierignore](.prettierignore) & [.prettierrc](.prettierrc). To combine ESLint with Prettier, this Github repository on installing [eslint-config-prettier](https://github.com/prettier/eslint-config-prettier#cli-helper-tool) was followed. Lastly, [CSS ESLint](package.json#L16) was integrated from their [2025 announcement](https://eslint.org/blog/2025/02/eslint-css-support/).
+6. The minimum requirements for ESLint required the [eslint, @eslint/js, and globals dependencies](package.json), including the [eslint.config.js](eslint.config.js) file, which came from the [Getting Started (ESLint)](https://eslint.org/docs/latest/use/getting-started) documentation. The [prettier](package.json) package came from its [installation page](https://prettier.io/docs/install.html#set-up-your-editor) and setting up [.prettierignore](.prettierignore) & [.prettierrc](.prettierrc). To combine ESLint with Prettier, this Github repository on installing [eslint-config-prettier](https://github.com/prettier/eslint-config-prettier#cli-helper-tool) was followed. Lastly, [@eslint/css](package.json) was integrated from their [2025 announcement](https://eslint.org/blog/2025/02/eslint-css-support/).
 7. [babel.config.js](babel.config.js) is required to convert ESM's `import` / `export` syntax to `require` / `module.exports` which is the CSJ syntax, mandatory for using [Jest](https://jestjs.io/) which is installed as one of the `devDependency` packages [here](package.json). [eslint.config.js](eslint.config.js) was also configured using this [guide](https://jestjs.io/docs/getting-started#using-eslint) in order for ESLint to understand Jest globals.
