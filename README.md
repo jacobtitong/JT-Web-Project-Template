@@ -110,11 +110,15 @@ Once you have the necessary packages installed for ESLint, run `npx eslint proje
 #### How to Use Prettier?
 
 Once you have the necessary packages installed for Prettier, rund the following commands...
+
 1. To check files unformatted with the prettier rules:
+
 ```console
 npx prettier file-name.extension --check
 ```
+
 2. To format files, following prettier rules:
+
 ```console
 npx prettier file-name.extension --write
 ```
@@ -122,9 +126,11 @@ npx prettier file-name.extension --write
 #### How to Know If There Are Conflicting Rules Between ESLint and Prettier?
 
 Run the following command to know conflicting rules.
+
 ```console
 npx eslint-config-prettier path/to/main.js
 ```
+
 (Change path/to/main.js to a file that exists in your project.)
 
 ## How to Deploy
@@ -148,3 +154,4 @@ npx eslint-config-prettier path/to/main.js
 4. [webpack.common.js](webpack.common.js), [webpack.dev.js](webpack.dev.js), and [webpack.prod.js](webpack.prod.js) are files that are configured based around [Webpack's "Production" guide](https://webpack.js.org/guides/production/).
 5. [createDOM.js](src/createDOM.js) is based around [Kyle Shevlin's DOM Element Factory](https://kyleshevlin.com/how-to-write-your-own-javascript-dom-element-factory/), while [turnToDOM.js](src/turnToDOM.js) is gotten from this [StackOverFlow answer](https://stackoverflow.com/a/3104237) on how to convert HTML string into DOM elements.
 6. The minimum requirements for ESLint required the [eslint, @eslint/js, and globals dependencies](package.json#L15-#L29), including the [eslint.config.js](eslint.config.js) file, which came from the [Getting Started (ESLint)](https://eslint.org/docs/latest/use/getting-started) documentation. The [prettier](package.json#L23) package came from its [installation page](https://prettier.io/docs/install.html#set-up-your-editor) and setting up [.prettierignore](.prettierignore) & [.prettierrc](.prettierrc). To combine ESLint with Prettier, this Github repository on installing [eslint-config-prettier](https://github.com/prettier/eslint-config-prettier#cli-helper-tool) was followed. Lastly, [CSS ESLint](package.json#L16) was integrated from their [2025 announcement](https://eslint.org/blog/2025/02/eslint-css-support/).
+7. [babel.config.js](babel.config.js) is required to convert ESM's `import` / `export` syntax to `require` / `module.exports` which is the CSJ syntax, mandatory for using [Jest](https://jestjs.io/) which is installed as one of the `devDependency` packages [here](package.json). [eslint.config.js](eslint.config.js) was also configured using this [guide](https://jestjs.io/docs/getting-started#using-eslint) in order for ESLint to understand Jest globals.
