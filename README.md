@@ -41,6 +41,11 @@ Make sure to rename the project itself by changing the `name` property in [packa
 - remove the `watchFiles: ["./src/template.html"]` under `devServer` in [webpack.dev.js](webpack.dev.js).
 - remove the HTML files in the [source code](./src/).
 
+3. If you will not be using `Jest`.
+
+- remove the `@babel/preset-env` and `jest` dependencies in [package.json](package.json).
+- remove the [babel.config.js](babel.config.js) file **if its configurations are only for the purpose of converting ESM to CJS syntax** (see [Why does ESM's import/export Syntax Work on Jest?](#why-does-esm's-import/export-syntax-work-on-jest?))
+
 #### Removing SVG Rule
 
 If you do not need to load SVG files with [this method](#how-to-load-images), remove the object under `rules` with the `svg` test and `asset/source` type in [webpack.common.js](webpack.common.js).
@@ -140,6 +145,27 @@ npx eslint-config-prettier path/to/main.js
 ```
 
 (Change path/to/main.js to a file that exists in your project.)
+
+#### How to use Jest?
+
+Run the following command to run the test cases...
+
+**In a specific file:**
+```console
+npm test path/to/test.spec.js
+```
+
+(Change the path/to/test.spec.js to a file that exists in your project.)
+
+**All testing files:**
+
+```console
+npm test
+```
+
+#### Why does ESM's import/export Syntax Work on Jest?
+
+Since Jest uses CJS's `require/module.exports` syntax, this template repository uses `babel` with the following configuration in [babel.config.js](babel.config.js) to convert ESM to CJS syntax.
 
 ## How to Deploy
 
