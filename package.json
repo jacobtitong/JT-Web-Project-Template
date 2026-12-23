@@ -8,8 +8,10 @@
     "build": "webpack --config webpack.prod.js",
     "dev": "webpack serve --open --config webpack.dev.js",
     "deploy": "git checkout gh-pages && git merge main --no-edit && npm run build && git add dist -f && git commit -m \"Deployment commit\" && git subtree push --prefix dist origin gh-pages && git checkout main",
-    "check/prettier": "prettier . --check"
-    "check/eslint": "eslint ."
+    "check/prettier": "prettier . --check",
+    "check/eslint": "eslint .",
+    "watch": "webpack --watch --config webpack.prod.js",
+    "run/js": "nodemon dist/main.js"
   },
   "keywords": [],
   "author": "",
