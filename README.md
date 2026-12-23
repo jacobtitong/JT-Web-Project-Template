@@ -53,6 +53,10 @@ If you do not need to load SVG files with [this method](#how-to-load-images), re
 2. [index.js](./src/index.js) - configure the `entry` in [webpack.common.js](webpack.common.js) and `main` in [package.json](package.json).
 3. `Final output (bundled JS file)` - configure the `filename` under `output` in [webpack.common.js](webpack.common.js).
 
+#### Removing DOM Element Factory
+
+Simply delete the [createDOM.js](createDOM.js) and [turnToDOM.js](turnToDOM.js) files.
+
 ### FAQs
 
 #### What does `css-loader` and `style-loader` do?
