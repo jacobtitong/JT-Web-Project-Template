@@ -44,7 +44,7 @@ Make sure to rename the project itself by changing the `name` property in [packa
 3. If you will not be using `Jest`.
 
 - remove the `@babel/preset-env` and `jest` dependencies in [package.json](package.json).
-- remove the [babel.config.js](babel.config.js) file **if its configurations are only for the purpose of converting ESM to CJS syntax** (see [Why does ESM's import/export Syntax Work on Jest?](#why-does-esm's-import/export-syntax-work-on-jest?))
+- remove the [babel.config.js](babel.config.js) file **if its configurations are only for the purpose of converting ESM to CJS syntax** (see [Why does ESM's import/export Syntax Work on Jest?](#why-does-esms-importexport-syntax-work-on-jest))
 
 #### Removing SVG Rule
 
@@ -118,7 +118,7 @@ With this rule, every `.svg` file imported in a JavaScript file, will return the
 
 #### How to Use ESLint?
 
-Once you have the necessary packages installed for ESLint, run `npx eslint project-dir/ file-name.extension ` to detect any linting warning or errors from a **JavaScript or CSS file**.
+Once you have the necessary packages installed for ESLint, run `npx eslint project-dir/file-name.extension` or the script `npm run check/eslint` to detect any linting warning or errors from a **JavaScript or CSS file**.
 
 #### How to Use Prettier?
 
@@ -129,6 +129,8 @@ Once you have the necessary packages installed for Prettier, run the following c
 ```console
 npx prettier file-name.extension --check
 ```
+
+or the script `npm run check/prettier`.
 
 2. To format files, following prettier rules:
 
