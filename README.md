@@ -165,9 +165,22 @@ npm test path/to/test.spec.js
 npm test
 ```
 
-#### Why does ESM's import/export Syntax Work on Jest?
+#### Why Does ESM's import/export Syntax Work on Jest?
 
 Since Jest uses CJS's `require/module.exports` syntax, this template repository uses `babel` with the following configuration in [babel.config.js](babel.config.js) to convert ESM to CJS syntax.
+
+#### How to Run JavaScript Code in the Terminal
+
+Follow the instructions in this guide about [Node CLI](https://github.com/nodejs/nodejs.dev/blob/aa4239e87a5adc992fdb709c20aebb5f6da77f86/content/learn/command-line/node-run-cli.en.md).
+
+By running `node file.js`, you can run the code with its outputs showing in the terminal.
+
+Since this project uses webpack, running the `main.js` output file in the `dist/` directory makes more sense than running the [index.js](./src/index.js) entry file in the `src/` directory. And if you want to run the output file for every new change in your source code, we must **bundle the output file first and run node on it**. To do that, do the following steps:
+
+1. On one terminal, run the script `npm run watch` to watch the files in the `src/` folder and bundles it for every new change.
+2. On another terminal, run the script `npm run run/js` to run node in the bundled file for every new change.
+
+Since your source code is bundled for every new change, the bundled (output) file also changes. Therefore, it makes running the `main.js` file in the terminal automatic.
 
 ## How to Deploy
 
@@ -191,3 +204,4 @@ Since Jest uses CJS's `require/module.exports` syntax, this template repository 
 5. [createDOM.js](src/createDOM.js) is based around [Kyle Shevlin's DOM Element Factory](https://kyleshevlin.com/how-to-write-your-own-javascript-dom-element-factory/), while [turnToDOM.js](src/turnToDOM.js) is gotten from this [StackOverFlow answer](https://stackoverflow.com/a/3104237) on how to convert HTML string into DOM elements.
 6. The minimum requirements for ESLint required the [eslint, @eslint/js, and globals dependencies](package.json), including the [eslint.config.js](eslint.config.js) file, which came from the [Getting Started (ESLint)](https://eslint.org/docs/latest/use/getting-started) documentation. The [prettier](package.json) package came from its [installation page](https://prettier.io/docs/install.html#set-up-your-editor) and setting up [.prettierignore](.prettierignore) & [.prettierrc](.prettierrc). To combine ESLint with Prettier, this Github repository on installing [eslint-config-prettier](https://github.com/prettier/eslint-config-prettier#cli-helper-tool) was followed. Lastly, [@eslint/css](package.json) was integrated from their [2025 announcement](https://eslint.org/blog/2025/02/eslint-css-support/).
 7. [babel.config.js](babel.config.js) is required to convert ESM's `import` / `export` syntax to `require` / `module.exports` which is the CJS syntax, mandatory for using [Jest](https://jestjs.io/) which is installed as one of the `devDependency` packages [here](package.json). [eslint.config.js](eslint.config.js) was also configured using this [guide](https://jestjs.io/docs/getting-started#using-eslint) in order for ESLint to understand Jest globals.
+8. This section [How to Run JavaScript Code in the Terminal](#how-to-run-javascript-code-in-the-terminal) is made possible because of this [Node CLI guide](https://github.com/nodejs/nodejs.dev/blob/aa4239e87a5adc992fdb709c20aebb5f6da77f86/content/learn/command-line/node-run-cli.en.md) on how to run JavaScript files in the terminal, and this [Webpack guide](https://adebola-niran.medium.com/how-to-auto-reload-changes-in-javascript-code-using-webpack-bf53858e1f92) on how to bundle source code for every new change without `npx webpack serve`.
