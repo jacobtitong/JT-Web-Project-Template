@@ -44,7 +44,11 @@ Make sure to rename the project itself by changing the `name` property in [packa
 3. If you will not be using `Jest`.
 
 - remove the `@babel/preset-env` and `jest` dependencies in [package.json](package.json).
-- remove the [babel.config.js](babel.config.js) file **if its configurations are only for the purpose of converting ESM to CJS syntax** (see [Why does ESM's import/export Syntax Work on Jest?](#why-does-esms-importexport-syntax-work-on-jest))
+- remove the [babel.config.js](babel.config.js) file **if its configurations are only for the purpose of converting ESM to CJS syntax** (see [Why does ESM's import/export Syntax Work on Jest?](#why-does-esms-importexport-syntax-work-on-jest)).
+
+4. If you will not be running [JavaScript code in the terminal](#how-to-run-javascript-code-in-the-terminal).
+
+- remove the `nodemon` dependency in [package.json](package.json).
 
 #### Removing SVG Rule
 
