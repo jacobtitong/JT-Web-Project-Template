@@ -21,6 +21,10 @@ A repository containing my preferred default setup when making a new web project
 
 ### Configuring
 
+#### Naming the Project
+
+Make sure to rename the project itself by changing the `name` property in [package.json](package.json) and [package-lock.json](package-lock.json).
+
 #### Removing Dependencies
 
 1. If you will not be using CSS files.
@@ -48,10 +52,6 @@ If you do not need to load SVG files with [this method](#how-to-load-images), re
 1. [template.html](./src/template.html) - configure the `template` in [webpack.common.js](webpack.common.js) and `watchFiles` in [webpack.dev.js](webpack.dev.js).
 2. [index.js](./src/index.js) - configure the `entry` in [webpack.common.js](webpack.common.js) and `main` in [package.json](package.json).
 3. `Final output (bundled JS file)` - configure the `filename` under `output` in [webpack.common.js](webpack.common.js).
-
-#### Naming the Project
-
-Make sure to rename the project itself by changing the `name` property in [package.json](package.json) and [package-lock.json](package-lock.json).
 
 ### FAQs
 
@@ -83,6 +83,10 @@ Just simply import the file in a JavaScript file that is part of the dependency 
 ```js
 import "./styles.css";
 ```
+
+#### How to apply a single-page HTML file?
+
+This initial template set-up has the `html-webpack-plugin` installed and configured along with `webpack`. Therefore, it converts the [template.html](./src/template.html) file into JavaScript code which can be read by webpack, and it automatically links the entry `.js` file to that HTML file.
 
 #### How to load images?
 
